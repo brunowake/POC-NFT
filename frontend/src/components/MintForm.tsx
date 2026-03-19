@@ -28,7 +28,7 @@ const classifyError = (e: unknown): string => {
   const msg = (e as { reason?: string; message?: string })?.reason ??
     (e as { message?: string })?.message ?? "Erro desconhecido";
   if (msg.includes("Serial number already used")) return "Número de série já utilizado.";
-  if (msg.includes("user rejected")) return "Transação cancelada.";
+  if (msg.includes("user rejected") || msg.includes("User denied")) return "Transação cancelada.";
   if (msg.includes("OwnableUnauthorizedAccount"))
     return "Use a conta do deployer (account[0] do Hardhat).";
   if (msg.includes("IPFS upload failed") || msg.includes("Failed to fetch"))

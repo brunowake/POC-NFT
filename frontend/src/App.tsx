@@ -33,8 +33,8 @@ export default function App() {
     window.ethereum.on("chainChanged", handleChainChanged);
 
     return () => {
-      window.ethereum!.removeListener("accountsChanged", handleAccountsChanged);
-      window.ethereum!.removeListener("chainChanged", handleChainChanged);
+      window.ethereum?.removeListener("accountsChanged", handleAccountsChanged);
+      window.ethereum?.removeListener("chainChanged", handleChainChanged);
     };
   }, []);
 
