@@ -24,6 +24,18 @@ function normalizeSerial(s: string): string {
   return s.trim().toUpperCase();
 }
 
+const classifyError = (e: unknown): string => {
+  const msg = (e as { reason?: string; message?: string })?.reason ??
+    (e as { message?: string })?.message ?? "Erro desconhecido";
+  if (msg.includes("Serial number already used")) return "Número de série já utilizado.";
+  if (msg.includes("user rejected")) return "Transação cancelada.";
+  if (msg.includes("OwnableUnauthorizedAccount"))
+    return "Use a conta do deployer (account[0] do Hardhat).";
+  if (msg.includes("IPFS upload failed") || msg.includes("Failed to fetch"))
+    return "Falha no upload IPFS. Verifique se o Kubo está rodando.";
+  return msg;
+};
+
 export default function MintForm({ account }: MintFormProps) {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -55,20 +67,11 @@ export default function MintForm({ account }: MintFormProps) {
 
     setError(null);
     setPhotoFile(file);
-    setPhotoPreviewUrl(URL.createObjectURL(file));
+    setPhotoPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return URL.createObjectURL(file);
+    });
     imageCIDRef.current = null; // reset cached CID when a new file is selected
-  };
-
-  const classifyError = (e: unknown): string => {
-    const msg = (e as { reason?: string; message?: string })?.reason ??
-      (e as { message?: string })?.message ?? "Erro desconhecido";
-    if (msg.includes("Serial number already used")) return "Número de série já utilizado.";
-    if (msg.includes("user rejected")) return "Transação cancelada.";
-    if (msg.includes("OwnableUnauthorizedAccount"))
-      return "Use a conta do deployer (account[0] do Hardhat).";
-    if (msg.includes("IPFS upload failed") || msg.includes("Failed to fetch"))
-      return "Falha no upload IPFS. Verifique se o Kubo está rodando.";
-    return msg;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -127,7 +130,10 @@ export default function MintForm({ account }: MintFormProps) {
     setArtist("");
     setSerialNumber("");
     setPhotoFile(null);
-    setPhotoPreviewUrl(null);
+    setPhotoPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
   };
 
   if (step === "success" && mintedTokenId !== null) {
