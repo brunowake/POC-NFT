@@ -30,12 +30,16 @@ export async function mintNFT(
   tokenURI: string,
   serialNumber: string
 ): Promise<number> {
-  const provider = new BrowserProvider(window.ethereum!);
+  if (!window.ethereum) {
+    throw new Error("MetaMask não instalado");
+  }
+  const provider = new BrowserProvider(window.ethereum);
   const signer = await provider.getSigner();
   const contract = new Contract(CONTRACT_ADDRESS, ABI, signer);
 
   const tx = await contract.mint(toAddress, tokenURI, serialNumber);
   const receipt = await tx.wait();
+  if (!receipt) throw new Error("Transação não confirmada (receipt nulo)");
 
   const event = receipt.logs
     .map((log: unknown) => {
