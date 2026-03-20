@@ -39,28 +39,37 @@ export default function App() {
   }, []);
 
   return (
-    <main style={{ fontFamily: "sans-serif", maxWidth: 600, margin: "40px auto", padding: "0 20px" }}>
-      <h1>NFT de Escultura</h1>
+    <main className="min-h-screen bg-gray-950 text-gray-100 flex items-start justify-center px-4 py-10">
+      <div className="w-full max-w-lg">
+        <h1 className="text-3xl font-bold text-gray-100 mb-6">NFT de Escultura</h1>
 
-      {error && (
-        <p style={{ color: "red", background: "#fff0f0", padding: 12, borderRadius: 4 }}>
-          {error}
-        </p>
-      )}
-
-      {!account ? (
-        <div>
-          <p>Conecte sua carteira MetaMask (conta do deployer — account[0] do Hardhat) para emitir NFTs.</p>
-          <button onClick={handleConnect}>Conectar carteira</button>
-        </div>
-      ) : (
-        <div>
-          <p style={{ color: "#666", fontSize: 14 }}>
-            Conectado: <code>{account}</code>
+        {error && (
+          <p className="text-red-400 bg-red-950 px-4 py-3 rounded-lg mb-4 text-sm">
+            {error}
           </p>
-          <MintForm account={account} />
-        </div>
-      )}
+        )}
+
+        {!account ? (
+          <div className="bg-gray-800 border border-gray-700 rounded-xl p-6">
+            <p className="text-gray-300 mb-4">
+              Conecte sua carteira MetaMask (conta do deployer — account[0] do Hardhat) para emitir NFTs.
+            </p>
+            <button
+              onClick={handleConnect}
+              className="bg-violet-600 hover:bg-violet-700 text-white font-semibold py-2 px-4 rounded-lg w-full transition-colors"
+            >
+              Conectar carteira
+            </button>
+          </div>
+        ) : (
+          <div>
+            <p className="text-gray-400 text-xs font-mono mb-4">
+              Conectado: <code>{account}</code>
+            </p>
+            <MintForm account={account} />
+          </div>
+        )}
+      </div>
     </main>
   );
 }
