@@ -39,7 +39,7 @@
 
 ```bash
 cd C:/Users/bruno/Documents/NFT/frontend
-npm install --save-dev tailwindcss@latest postcss autoprefixer
+npm install --save-dev tailwindcss@^3.4 postcss autoprefixer
 ```
 
 Expected: packages added to `node_modules/` and `package.json` devDependencies.
